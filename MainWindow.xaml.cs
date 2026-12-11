@@ -14,6 +14,7 @@ namespace Diakok
     public partial class MainWindow : Window
     {
         List<Diak> diak = new List<Diak>();
+
         public MainWindow()
         {
             InitializeComponent();
@@ -32,6 +33,17 @@ namespace Diakok
                 MessageBox.Show("Hiba történt a diákok betöltésekor: " + ex.Message);
             }
         }
+        private void kiras()
+        {
+            Datagrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string jsonString = JsonSerializer.Serialize(diak, options);
+            File.WriteAllText("diakok.json", jsonString);
+        }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
@@ -43,14 +55,7 @@ namespace Diakok
                 ComboBox.Text
             );
             diak.Add(newDiak);
-            Datagrid.Items.Refresh();
-            var options = new JsonSerializerOptions { 
-                WriteIndented = true,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-
-            };
-            string jsonString = JsonSerializer.Serialize(diak);
-            File.WriteAllText("diakok.json", jsonString);
+           kiras();
 
         }
 
@@ -59,13 +64,7 @@ namespace Diakok
             if (Datagrid.SelectedItem is Diak selectedDiak)
             {
                 diak.Remove(selectedDiak);
-                Datagrid.Items.Refresh();
-                var options = new JsonSerializerOptions { 
-                    WriteIndented = true,
-                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                };
-                string jsonString = JsonSerializer.Serialize(diak, options);
-                File.WriteAllText("diakok.json", jsonString);
+               kiras();
             }
         }
     }

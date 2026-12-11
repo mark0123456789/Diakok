@@ -53,5 +53,20 @@ namespace Diakok
             File.WriteAllText("diakok.json", jsonString);
 
         }
+
+        private void DeleteButton_click(object sender, RoutedEventArgs e)
+        {
+            if (Datagrid.SelectedItem is Diak selectedDiak)
+            {
+                diak.Remove(selectedDiak);
+                Datagrid.Items.Refresh();
+                var options = new JsonSerializerOptions { 
+                    WriteIndented = true,
+                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                };
+                string jsonString = JsonSerializer.Serialize(diak, options);
+                File.WriteAllText("diakok.json", jsonString);
+            }
+        }
     }
 }

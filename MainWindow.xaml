@@ -29,6 +29,7 @@
                 <ComboBoxItem Content="Egyéb"/>
             </ComboBox>
             <Button Content="Hozzáadás" Click="AddButton_Click"/>
+            <Button Content="Törlés" Click="DeleteButton_click"/>
         </StackPanel>   
 
 

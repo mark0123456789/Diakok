@@ -9,30 +9,35 @@ namespace Diakok
 {
     public class  Nev
     {
-        public string vezeteknev { get; set; }
-        public string Kerestnev { get; set; }
-        Nev(string vezeteknev, string Kerestnev)
+        public string vezetéknév { get; set; }
+        public string keresztnév { get; set; }
+       public Nev (string vezetéknév, string keresztnév)
         {
-            this.vezeteknev = vezeteknev;
-            this.Kerestnev = Kerestnev;
+            this.vezetéknév = vezetéknév;
+            this.keresztnév = keresztnév;
+        }
+        public override string ToString()
+        {
+            return vezetéknév + " " + keresztnév;
         }
     }
     public class Diak
     {
-        public Nev Név { get; set; }
-        public string Telefonszam { get; set; }
-        public string Email { get; set; }
-        public int Zsebbpénz { get; set; }
+        public Nev név { get; set; }
+        public string telefonszám { get; set; }
+        public string emailcím { get; set; }
+        public int zsebpénz { get; set; }
 
-        public string Telefontípus { get; set; }
+        public string telefonTípus { get; set; }
 
-        public Diak(Nev név, string telefonszam, string email, int zsebpénz, string telefontípus)
+        public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefonTípus)
         {
-            Név = név;
-            Telefonszam = telefonszam;
-            Email = email;
-            Zsebbpénz = zsebpénz;
-            Telefontípus = telefontípus;
+            this.név = név;
+            this.telefonszám = telefonszám;
+            this.emailcím = emailcím;
+            this.zsebpénz = zsebpénz;
+            this.telefonTípus = telefonTípus;
+
         }
 
     }

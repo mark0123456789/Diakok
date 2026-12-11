@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,6 +24,13 @@ namespace Diakok
         public MainWindow()
         {
             InitializeComponent();
+            load();
+        }
+        private void load()
+        {
+            string Diakaokstring = File.ReadAllText("diakok.txt");
+
+
         }
     }
 }

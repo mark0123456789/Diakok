@@ -13,6 +13,7 @@ namespace Diakok
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Diak> diak = new List<Diak>();
         public MainWindow()
         {
             InitializeComponent();
@@ -23,13 +24,34 @@ namespace Diakok
             try
             {
                 string Diakaokstring = File.ReadAllText("diakok.json");
-                List<Diak> diak = JsonSerializer.Deserialize<List<Diak>>(Diakaokstring);
+                diak = JsonSerializer.Deserialize<List<Diak>>(Diakaokstring);
                 Datagrid.ItemsSource = diak;
             }
             catch(Exception ex)
             {
                 MessageBox.Show("Hiba történt a diákok betöltésekor: " + ex.Message);
             }
+        }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            Diak newDiak = new Diak(
+                new Nev(Vezeteknev.Text, Keresztnev.Text),
+                Telefonszam.Text,
+                Email.Text,
+                int.Parse(zsebpenz.Text),
+                ComboBox.Text
+            );
+            diak.Add(newDiak);
+            Datagrid.Items.Refresh();
+            var options = new JsonSerializerOptions { 
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+
+            };
+            string jsonString = JsonSerializer.Serialize(diak);
+            File.WriteAllText("diakok.json", jsonString);
+
         }
     }
 }
